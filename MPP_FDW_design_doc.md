@@ -72,7 +72,8 @@ CREATE FOREIGN TABLE kafka_test (
     (format 'csv', topic 'contrib_regress', batch_size '30', buffer_delay '100');
 ```
 
-# How to parallelize a FDW?
+
+# How to Parallelize a FDW?
 
 Define a C struct to represent the information provided by user, these information is needed before dispatch the plan to QEs. Once QD get this structure, it can fill the information into structure Slice and dispatch to QEs. 
 
@@ -88,5 +89,9 @@ typedef struct MPPInfo {
     DistType distType;   // distribution type, if data is distributed by key or randomly in this server
     List     *segments;  // a list of segments for QEs to connect.
 } MPPInfo;
+
+There are two ways to get this struct.
+1. define some UDFs, each UDF return a field.
+2. define one UDF, this UDF returns this struct.
 
 ```

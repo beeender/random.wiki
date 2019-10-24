@@ -72,12 +72,19 @@ CREATE FOREIGN TABLE kafka_test (
     (format 'csv', topic 'contrib_regress', batch_size '30', buffer_delay '100');
 ```
 
+# How to parallelize a FDW?
+
 Define a C struct to represent the information provided by user, these information is needed before dispatch the plan to QEs.
 
 User may create some UDFs to provide the information, the UDFs maybe need(or don't need)to talk to foreign server to get some information.
 
 For example, if the foreign server is a Kafka server, the UDF can ask the broker to get the information; if the foreign server is file fdw, there is no server to ask, the UDF should implement the logic of providing the information.
 
+'''
 
+typedef struct MPPInfo {
 
+} MPPInfo;
+
+'''
 
